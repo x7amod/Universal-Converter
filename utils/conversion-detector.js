@@ -7,6 +7,8 @@ window.UnitConverter.ConversionDetector = class {
   constructor(unitConverter) {
     this.unitConverter = unitConverter;
     this.patterns = window.UnitConverterData.UNIT_PATTERNS;
+    // Length before torque so "nm" stays nanometer; torque before weight for "lb"
+    this.unitPriorityOrder = ['length', 'torque', 'timezone', 'time', 'area', 'speed', 'acceleration', 'flowRate', 'pressure', 'temperature', 'volume', 'weight'];
     
     // Pre-compile regex patterns for performance
     // Note: Some patterns (like currency) may be added after construction
@@ -241,12 +243,7 @@ window.UnitConverter.ConversionDetector = class {
    * @returns {Object|null|false} - Conversion result, null if no unit matched, or false if a unit matched without conversion
    */
   detectUnit(text, userSettings) {
-    // Try unit types in priority order
-    // Length before torque to prioritize nm (nanometer) over nm (Newton-meter, which should be N·m)
-    // Torque before weight to avoid lb conflicts
-    const priorityOrder = ['length', 'torque', 'timezone', 'time', 'area', 'speed', 'acceleration', 'flowRate', 'pressure', 'temperature', 'volume', 'weight'];
-    
-    for (const unitType of priorityOrder) {
+    for (const unitType of this.unitPriorityOrder) {
       const pattern = this.getCompiledPattern(unitType);
       if (!pattern) continue;
       

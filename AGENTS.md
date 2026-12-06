@@ -21,6 +21,7 @@ Add a scope only when it disambiguates (`fix(popup): keep the popup inside a scr
 - `npm run test:all` — run every suite; use this as the pre-finish check.
 - `npm test` — only the core unit tests in `tests/test-runner.js` (cases live in `tests/test-cases.json`).
 - `node tests/<suite-file>` — run one suite directly, e.g. `node tests/site-blocklist.test.js`.
+- `npm run convert -- "<text>" [expected unit] [output unit]` — run the real detector/converter in Node (`tools/convert.js`). Use this first whenever the user reports a case that does not work: it shows which unit type the regex matched, what the extension converts by default, and the result with and without autosizing, so the failing stage is visible quickly. One unit after the text is the output target; two units are expected then output.
 - `npm run validate` — manifest/structure validation only.
 - `npm run build` — runs `npm run test:all` first, then writes `build/`, `build-firefox/`, and root `.zip`/`.xpi`/`.crx` artifacts. The CRX is signed with the root `*.pem` (or `CRX_KEY` if set) and is skipped when no key exists. It aborts on test failure. Generated output is gitignored; never edit it.
 - `npm run lint` is a placeholder, not a real linter.
