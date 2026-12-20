@@ -3,6 +3,8 @@ const settingsManager = new window.UnitConverter.SettingsManager();
 document.addEventListener('DOMContentLoaded', () => {
   const elements = {
     siteToggle: document.getElementById('siteToggle'),
+    siteRow: document.getElementById('siteRow'),
+    siteHostname: document.getElementById('siteHostname'),
     globalToggle: document.getElementById('globalToggle'),
     siteStatus: document.getElementById('siteStatus'),
     goToSettingsBtn: document.getElementById('goToSettingsBtn')
@@ -14,9 +16,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   init().catch(error => {
     console.error('Quick settings initialization failed:', error);
-    elements.siteStatus.textContent = 'Failed to load quick settings.';
-    elements.siteStatus.classList.add('error');
+    setStatus('Failed to load quick settings.', true);
   });
+
+  // Red is reserved for failures and refused actions; block notes and hints stay neutral
+  function setStatus(message, isError = false) {
+    elements.siteStatus.textContent = message;
+    elements.siteStatus.classList.toggle('error', isError);
+  }
+
+  function setSiteToggleDisabled(disabled) {
+    elements.siteToggle.disabled = disabled;
+    elements.siteRow.classList.toggle('is-disabled', disabled);
+  }
 
   async function init() {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -25,15 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
     activeHostname = extractHostname(tabUrl);
     isSiteToggleAvailable = Boolean(activeHostname);
 
-    if (isSiteToggleAvailable) {
-      elements.siteStatus.textContent = `Site: ${activeHostname}`;
-      elements.siteStatus.classList.remove('error');
-      elements.siteToggle.disabled = false;
-    } else {
-      elements.siteStatus.textContent = 'Site toggle unavailable on this page.';
-      elements.siteStatus.classList.add('error');
-      elements.siteToggle.disabled = true;
-    }
+    elements.siteHostname.textContent = isSiteToggleAvailable ? activeHostname : 'Not available on this page';
+    setSiteToggleDisabled(!isSiteToggleAvailable);
 
     const latest = await loadSettings();
     blockedSites = latest.blockedSites;
@@ -66,8 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         );
         if (parentBlock) {
           elements.siteToggle.checked = false;
-          elements.siteStatus.textContent = `Blocked ${parentBlock}; remove it in Settings.`;
-          elements.siteStatus.classList.add('error');
+          setStatus(`Blocked ${parentBlock}; remove it in Settings.`, true);
           return;
         }
         updatedBlockedSites = updatedBlockedSites.filter(site => site !== activeHostname);
@@ -94,8 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (error) {
         blockedSites = latest.blockedSites;
         renderState(latest.unitSettings);
-        elements.siteStatus.textContent = 'Could not update this website.';
-        elements.siteStatus.classList.add('error');
+        setStatus('Could not update this website.', true);
       }
     });
 
@@ -118,12 +121,16 @@ document.addEventListener('DOMContentLoaded', () => {
       );
       const siteEnabled = !blockingSite && normalized.siteOverrides[activeHostname] !== false;
       elements.siteToggle.checked = siteEnabled;
-      elements.siteToggle.disabled = false;
-      elements.siteStatus.textContent = blockingSite ? `Blocked ${blockingSite}` : `Site: ${activeHostname}`;
-      elements.siteStatus.classList.toggle('error', Boolean(blockingSite));
+      // The site switch has no effect while the extension is off everywhere, so lock it and say why
+      setSiteToggleDisabled(!normalized.enabledGlobally);
+      if (!normalized.enabledGlobally) {
+        setStatus('Turn on globally to change this site.');
+      } else {
+        setStatus(blockingSite ? `Blocked ${blockingSite}` : '');
+      }
     } else {
       elements.siteToggle.checked = false;
-      elements.siteToggle.disabled = true;
+      setSiteToggleDisabled(true);
     }
   }
 });
