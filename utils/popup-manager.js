@@ -8,9 +8,32 @@ window.UnitConverter.PopupManager = class {
     
     // Bind to this instance for the event listener
     this.handleGlobalClick = this.handleGlobalClick.bind(this);
+    this.handleKeydown = this.handleKeydown.bind(this);
     
     // Add one global event listener to dismiss the popup when clicking outside it
     document.addEventListener('click', this.handleGlobalClick);
+    document.addEventListener('keydown', this.handleKeydown);
+  }
+
+  handleKeydown(event) {
+    if (event.key === 'Escape' && this.activePopup) {
+      this.removePopup();
+    }
+  }
+
+  // Inline SVG renders the same on every OS; text glyphs like ➜ and ⚠ fall back to system or emoji fonts
+  createIcon(pathData) {
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNamespace, 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    pathData.forEach(d => {
+      const path = document.createElementNS(svgNamespace, 'path');
+      path.setAttribute('d', d);
+      svg.appendChild(path);
+    });
+    return svg;
   }
 
   handleGlobalClick(event) {
@@ -46,7 +69,8 @@ window.UnitConverter.PopupManager = class {
 
       const arrow = document.createElement('div');
       arrow.className = 'arrow';
-      arrow.textContent = '➜';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.appendChild(this.createIcon(['M2.5 8h11', 'M9 3.5 13.5 8 9 12.5']));
       item.appendChild(arrow);
 
       const converted = document.createElement('div');
@@ -54,17 +78,23 @@ window.UnitConverter.PopupManager = class {
       converted.textContent = conv.converted;
 
       if (conv.usedFallback) {
+        const warningText = 'Currency rate may be up to 24 hours old';
         const fallbackWarning = document.createElement('span');
         fallbackWarning.className = 'fallback-warning';
+        // Focusable so keyboard users can open the tooltip; the label carries the text for screen readers
+        fallbackWarning.tabIndex = 0;
+        fallbackWarning.setAttribute('role', 'img');
+        fallbackWarning.setAttribute('aria-label', warningText);
 
         const warningIcon = document.createElement('span');
         warningIcon.className = 'warning-icon';
-        warningIcon.textContent = '⚠';
+        warningIcon.appendChild(this.createIcon(['M8 1.75 15 14.25H1Z', 'M8 6.25v3.5', 'M8 11.9v.1']));
         fallbackWarning.appendChild(warningIcon);
 
         const warningTooltip = document.createElement('span');
         warningTooltip.className = 'warning-tooltip';
-        warningTooltip.textContent = 'Currency rate may be up to 24 hours old';
+        warningTooltip.setAttribute('aria-hidden', 'true');
+        warningTooltip.textContent = warningText;
         fallbackWarning.appendChild(warningTooltip);
 
         converted.appendChild(document.createTextNode(' '));
@@ -86,6 +116,8 @@ window.UnitConverter.PopupManager = class {
     // Create a DOM element for the popup
     const popup = document.createElement('div');
     popup.className = 'unit-converter-popup';
+    // Announce the result to screen readers without moving focus away from the page
+    popup.setAttribute('role', 'status');
     popup.style.position = 'absolute';
     popup.style.left = x + 'px';
     popup.style.top = y + 'px';
