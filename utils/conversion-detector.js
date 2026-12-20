@@ -55,13 +55,18 @@ window.UnitConverter.ConversionDetector = class {
     const dimensionResult = this.detectDimension(text, userSettings);
     if (dimensionResult) return [dimensionResult];
     
-    // 2. Check for regular units (before currency so "10 m", "5 L", "100 F" stay units)
+    // 2. Check for feet-and-inches compound values before the single-unit patterns can match only the feet part
+    const feetInchesResult = this.detectFeetInches(text, userSettings);
+    if (feetInchesResult === false) return [];
+    if (feetInchesResult) return [feetInchesResult];
+
+    // 3. Check for regular units (before currency so "10 m", "5 L", "100 F" stay units)
     const unitResult = this.detectUnit(text, userSettings);
     // false means a unit matched but needs no conversion; do not fall through to currency
     if (unitResult === false) return [];
     if (unitResult) return [unitResult];
     
-    // 3. Check for currency
+    // 4. Check for currency
     const currencyResult = this.detectCurrency(text, userSettings);
     if (currencyResult) return [currencyResult];
     
@@ -234,6 +239,46 @@ window.UnitConverter.ConversionDetector = class {
       console.error('Currency detection error:', error);
       return null;
     }
+  }
+
+  /**
+   * Detect a compound feet-and-inches value such as 6'2" or 5 ft 11 in
+   * @param {string} text - Selected text
+   * @param {Object} userSettings - User settings
+   * @returns {Object|null|false} - Conversion result, null if the text is not a compound value, or false if it needs no conversion
+   */
+  detectFeetInches(text, userSettings) {
+    const pattern = this.getCompiledPattern('feetInches');
+    if (!pattern) return null;
+    const match = text.match(pattern);
+    if (!match || match.length < 3) return null;
+
+    const [, feetText, inchesText] = match;
+    if (!feetText || !inchesText) return null;
+
+    const feet = Number.parseFloat(feetText);
+    const inches = Number.parseFloat(inchesText);
+    if (!Number.isFinite(feet) || !Number.isFinite(inches)) return null;
+
+    const targetUnit = this.unitConverter.getDefaultTargetUnit('ft', userSettings);
+    if (!targetUnit) return null;
+
+    const feetInTarget = this.unitConverter.convert(feet, 'ft', targetUnit);
+    const inchesInTarget = this.unitConverter.convert(inches, 'in', targetUnit);
+    if (feetInTarget === null || inchesInTarget === null) return null;
+
+    const bestResult = this.unitConverter.getBestUnit(feetInTarget + inchesInTarget, 'length', targetUnit, 'ft');
+
+    // Already in the preferred unit with nothing to convert, e.g. 6'0" targeting feet
+    if (bestResult.unit === 'ft' && Math.abs(bestResult.value - feet) < 0.01 && inches === 0) {
+      return false;
+    }
+
+    return {
+      original: `${feetText} ${this.unitConverter.getDisplayName('ft', feet)} ${inchesText} ${this.unitConverter.getDisplayName('in', inches)}`,
+      converted: this.unitConverter.formatResult(bestResult.value, bestResult.unit),
+      type: 'length'
+    };
   }
 
   /**

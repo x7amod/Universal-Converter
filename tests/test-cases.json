@@ -1631,6 +1631,112 @@
       "expected": "in"
     },
     {
+      "name": "Alias: curly double quote ” normalizes to in",
+      "type": "normalize",
+      "input": "”",
+      "expected": "in"
+    },
+    {
+      "name": "Alias: foot mark ' normalizes to ft",
+      "type": "normalize",
+      "input": "'",
+      "expected": "ft"
+    },
+    {
+      "name": "Alias: prime ′ normalizes to ft",
+      "type": "normalize",
+      "input": "′",
+      "expected": "ft"
+    },
+    {
+      "name": "Alias: curly apostrophe ’ normalizes to ft",
+      "type": "normalize",
+      "input": "’",
+      "expected": "ft"
+    },
+    {
+      "name": "Length: 12.32' (foot mark) converts to meters",
+      "type": "detectionResult",
+      "input": {
+        "text": "12.32'",
+        "userSettings": {
+          "lengthUnit": "m"
+        }
+      },
+      "expected": "3.76 meters",
+      "expectedType": "length"
+    },
+    {
+      "name": "Length: compound 6'2\" converts to meters",
+      "type": "detectionResult",
+      "input": {
+        "text": "6'2\"",
+        "userSettings": {
+          "lengthUnit": "m"
+        }
+      },
+      "expected": "1.88 meters",
+      "expectedType": "length"
+    },
+    {
+      "name": "Length: compound 5'11\" converts to centimeters",
+      "type": "detectionResult",
+      "input": {
+        "text": "5'11\"",
+        "userSettings": {
+          "lengthUnit": "cm"
+        }
+      },
+      "expected": "180.34 centimeters",
+      "expectedType": "length"
+    },
+    {
+      "name": "Length: compound 6′2″ converts to centimeters",
+      "type": "detectionResult",
+      "input": {
+        "text": "6′2″",
+        "userSettings": {
+          "lengthUnit": "cm"
+        }
+      },
+      "expected": "187.96 centimeters",
+      "expectedType": "length"
+    },
+    {
+      "name": "Length: compound 6 ft 2 in converts to meters",
+      "type": "detectionResult",
+      "input": {
+        "text": "6 ft 2 in",
+        "userSettings": {
+          "lengthUnit": "m"
+        }
+      },
+      "expected": "1.88 meters",
+      "expectedType": "length"
+    },
+    {
+      "name": "Length: compound 6'0\" targeting feet needs no conversion",
+      "type": "noConversion",
+      "input": {
+        "text": "6'0\"",
+        "userSettings": {
+          "lengthUnit": "ft"
+        }
+      },
+      "expected": true
+    },
+    {
+      "name": "Length: 5' targeting feet needs no conversion",
+      "type": "noConversion",
+      "input": {
+        "text": "5'",
+        "userSettings": {
+          "lengthUnit": "ft"
+        }
+      },
+      "expected": true
+    },
+    {
       "name": "Length: 50 nm keeps its value instead of showing 0",
       "type": "detectionResult",
       "input": {

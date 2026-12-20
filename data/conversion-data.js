@@ -260,7 +260,7 @@ window.UnitConverterData.UNIT_SCALING_RULES = {
 // ============================================================================
 
 window.UnitConverterData.UNIT_PATTERNS = {
-  length: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*-?\s*(m|cm|mm|um|nm|km|in|inch|inches|ft|foot|feet|yd|yard|yards|mi|mile|miles|meter|meters|centimeter|centimeters|millimeter|millimeters|micrometer|micrometers|micron|microns|nanometer|nanometers|kilometer|kilometers|["″])(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
+  length: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*-?\s*(m|cm|mm|um|nm|km|in|inch|inches|ft|foot|feet|yd|yard|yards|mi|mile|miles|meter|meters|centimeter|centimeters|millimeter|millimeters|micrometer|micrometers|micron|microns|nanometer|nanometers|kilometer|kilometers|["″”'′’])(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
   weight: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*(kg|g|mg|lb(?![\s\.\-⋅\/]*(?:ft|foot|feet|in|inch|inches))|lbs|oz(?![\s\.\-⋅\/]*(?:in|inch|inches))|ounce|ounces|pound(?![\s\-]*(?:foot|feet|inch|inches))|pounds(?![\s\-]*(?:foot|feet|inch|inches))|kilogram|kilograms|gram|grams|milligram|milligrams|tonne|tonnes|t)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
   temperature: /(?:^|\s|^[\s]*|[\s]*$)(-?\d+(?:\.\d+)?)\s*°?\s*(c|f|k|celsius|fahrenheit|kelvin|degrees?\s*celsius|degrees?\s*fahrenheit)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
   volume: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*(l|ml|gal|gallon|gallons|qt|quart|quarts|pt|pint|pints|cup|cups|fl\s*oz|fluid\s*ounce|fluid\s*ounces|tbsp|tablespoon|tablespoons|tsp|teaspoon|teaspoons|liter|liters|milliliter|milliliters)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
@@ -268,6 +268,8 @@ window.UnitConverterData.UNIT_PATTERNS = {
   // Dimensions may specify a different length unit for each value.
   dimensionsWithUnits: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*([a-z]+)\s*(?:x|×|by|\*)\s*(\d+(?:\.\d+)?)\s*([a-z]+)(?:\s*(?:x|×|by|\*)\s*(\d+(?:\.\d+)?)\s*([a-z]+))?(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
   dimensions: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*(?:x|×|by|\*)\s*(\d+(?:\.\d+)?)(?:\s*(?:x|×|by|\*)\s*(\d+(?:\.\d+)?))?\s*-?\s*(m|cm|mm|um|nm|km|in|inch|inches|ft|foot|feet|yd|yard|yards|mi|mile|miles|meter|meters|centimeter|centimeters|millimeter|millimeters|micrometer|micrometers|micron|microns|nanometer|nanometers|kilometer|kilometers)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
+  // Feet and inches written together, e.g. 6'2", 5 ft 11 in, 6′2″
+  feetInches: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*-?\s*(?:'|′|’|feet|foot|ft)\s*(\d+(?:\.\d+)?)\s*(?:"|″|”|inches|inch|in)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
   speed: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*-?\s*(m\/s|ms|cm\/s|cms|km\/s|kms|km\/h|kmh|km\/hr|mph|mi\/h|mi\/s|mis|ft\/s|fps|knots?|kn|nautical\s*miles?\s*per\s*hour|mach|meters?\s*per\s*second|centimeters?\s*per\s*second|kilometers?\s*per\s*second|kilometers?\s*per\s*hour|miles?\s*per\s*hour|miles?\s*per\s*second|feet\s*per\s*second)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
   acceleration: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*-?\s*(m\/s²|m\/s2|ms2|cm\/s²|cm\/s2|cms2|km\/s²|km\/s2|kms2|ft\/s²|ft\/s2|fts2|in\/s²|in\/s2|ins2|g-force|gee|meters?\s*per\s*second\s*squared|centimeters?\s*per\s*second\s*squared|kilometers?\s*per\s*second\s*squared|feet\s*per\s*second\s*squared|inches?\s*per\s*second\s*squared)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
   flowRate: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*-?\s*(L\/min|l\/min|lpm|lmin|mL\/min|ml\/min|mlmin|mL\/s|ml\/s|mls|L\/s|l\/s|ls|L\/h|l\/h|lh|gal\/min|gpm|gal\/s|gals|gal\/h|galh|m³\/s|m3\/s|m3s|m³\/min|m3\/min|m3min|m³\/h|m3\/h|m3h|cubic\s*meters?\s*per\s*second|cubic\s*meters?\s*per\s*minute|cubic\s*meters?\s*per\s*hour|cfm|cfs|cfh|cubic\s*feet\s*per\s*minute|cubic\s*feet\s*per\s*second|cubic\s*feet\s*per\s*hour|liters?\s*per\s*minute|milliliters?\s*per\s*minute|milliliters?\s*per\s*second|liters?\s*per\s*second|liters?\s*per\s*hour|gallons?\s*per\s*minute|gallons?\s*per\s*second|gallons?\s*per\s*hour)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
@@ -284,8 +286,8 @@ window.UnitConverterData.UNIT_PATTERNS = {
 
 window.UnitConverterData.UNIT_ALIASES = {
   // Length aliases
-  'inch': 'in', 'inches': 'in', '"': 'in', '″': 'in',
-  'foot': 'ft', 'feet': 'ft',
+  'inch': 'in', 'inches': 'in', '"': 'in', '″': 'in', '”': 'in',
+  'foot': 'ft', 'feet': 'ft', "'": 'ft', '′': 'ft', '’': 'ft',
   'yard': 'yd', 'yards': 'yd',
   'mile': 'mi', 'miles': 'mi',
   'meter': 'm', 'meters': 'm',
