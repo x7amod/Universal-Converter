@@ -277,7 +277,7 @@ window.UnitConverter.ConversionDetector = class {
     }
 
     return {
-      original: `${feetText} ${this.unitConverter.getDisplayName('ft', feet)} ${inchesText} ${this.unitConverter.getDisplayName('in', inches)}`,
+      original: match[0],
       converted: this.unitConverter.formatResult(bestResult.value, bestResult.unit),
       type: 'length'
     };
@@ -305,7 +305,7 @@ window.UnitConverter.ConversionDetector = class {
       const match = text.match(pattern);
       if (!match || match.length < 3) continue; // Need at least [fullMatch, value, unit]
       
-      const [, value, unit] = match;
+      const [fullMatch, value, unit] = match;
       
       // Validate that we have all required parts
       if (!value || !unit) continue;
@@ -331,7 +331,7 @@ window.UnitConverter.ConversionDetector = class {
       const convertedText = this.unitConverter.formatResult(bestResult.value, bestResult.unit);
       
       return {
-        original: `${value} ${this.unitConverter.getDisplayName(normalizedUnit, parseFloat(value))}`,
+        original: fullMatch,
         converted: convertedText,
         type: unitType
       };

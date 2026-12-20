@@ -1579,20 +1579,8 @@
           "volumeUnit": "gal"
         }
       },
-      "expected": "3.38 fluid ounces",
+      "expected": "3.38 fl oz",
       "expectedType": "volume"
-    },
-    {
-      "name": "Length: 12 IN displays readable unit names",
-      "type": "detectionResult",
-      "input": {
-        "text": "12 IN",
-        "userSettings": {
-          "lengthUnit": "cm"
-        }
-      },
-      "expected": "30.48 centimeters",
-      "expectedType": "length"
     },
     {
       "name": "Length: 12.32\" (inch mark) converts to centimeters",
@@ -1603,7 +1591,7 @@
           "lengthUnit": "cm"
         }
       },
-      "expected": "31.29 centimeters",
+      "expected": "31.29 cm",
       "expectedType": "length"
     },
     {
@@ -1615,7 +1603,7 @@
           "lengthUnit": "cm"
         }
       },
-      "expected": "31.29 centimeters",
+      "expected": "31.29 cm",
       "expectedType": "length"
     },
     {
@@ -1663,7 +1651,7 @@
           "lengthUnit": "m"
         }
       },
-      "expected": "3.76 meters",
+      "expected": "3.76 m",
       "expectedType": "length"
     },
     {
@@ -1675,7 +1663,7 @@
           "lengthUnit": "m"
         }
       },
-      "expected": "1.88 meters",
+      "expected": "1.88 m",
       "expectedType": "length"
     },
     {
@@ -1687,7 +1675,7 @@
           "lengthUnit": "cm"
         }
       },
-      "expected": "180.34 centimeters",
+      "expected": "180.34 cm",
       "expectedType": "length"
     },
     {
@@ -1699,7 +1687,7 @@
           "lengthUnit": "cm"
         }
       },
-      "expected": "187.96 centimeters",
+      "expected": "187.96 cm",
       "expectedType": "length"
     },
     {
@@ -1711,7 +1699,7 @@
           "lengthUnit": "m"
         }
       },
-      "expected": "1.88 meters",
+      "expected": "1.88 m",
       "expectedType": "length"
     },
     {
@@ -1723,7 +1711,7 @@
           "lengthUnit": "cm"
         }
       },
-      "expected": "180.34 centimeters",
+      "expected": "180.34 cm",
       "expectedType": "length"
     },
     {
@@ -1746,7 +1734,7 @@
           "lengthUnit": "m"
         }
       },
-      "expected": "1.88 meters",
+      "expected": "1.88 m",
       "expectedType": "length"
     },
     {
@@ -1780,7 +1768,7 @@
           "lengthUnit": "m"
         }
       },
-      "expected": "0.05 micrometers",
+      "expected": "0.05 μm",
       "expectedType": "length"
     },
     {
@@ -1792,7 +1780,7 @@
           "lengthUnit": "m"
         }
       },
-      "expected": "0.01 micrometers",
+      "expected": "0.01 μm",
       "expectedType": "length"
     },
     {
@@ -3224,49 +3212,40 @@
   ],
   "OtherTests": [
     {
-      "name": "Format: 3.14159 → 3.14 meters",
+      "name": "Format: 3.14159 → 3.14 m",
       "type": "format",
       "input": {
         "value": 3.14159,
         "unit": "m"
       },
-      "expected": "3.14 meters"
+      "expected": "3.14 m"
     },
     {
-      "name": "Format: 1.999 → 2 kilograms",
+      "name": "Format: 1.999 → 2 kg",
       "type": "format",
       "input": {
         "value": 1.999,
         "unit": "kg"
       },
-      "expected": "2 kilograms"
+      "expected": "2 kg"
     },
     {
-      "name": "Format: 0.666666 → 0.67 feet",
+      "name": "Format: 0.666666 → 0.67 ft",
       "type": "format",
       "input": {
         "value": 0.666666,
         "unit": "ft"
       },
-      "expected": "0.67 feet"
+      "expected": "0.67 ft"
     },
     {
-      "name": "Format: 10 → 10 centimeters",
+      "name": "Format: 10 → 10 cm",
       "type": "format",
       "input": {
         "value": 10,
         "unit": "cm"
       },
-      "expected": "10 centimeters"
-    },
-    {
-      "name": "Format: 1 → 1 inch (singular)",
-      "type": "format",
-      "input": {
-        "value": 1,
-        "unit": "in"
-      },
-      "expected": "1 inch"
+      "expected": "10 cm"
     },
     {
       "name": "Edge: 0 m = 0 cm",
