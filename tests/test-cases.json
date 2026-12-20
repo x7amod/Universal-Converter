@@ -1595,6 +1595,42 @@
       "expectedType": "length"
     },
     {
+      "name": "Length: 12.32\" (inch mark) converts to centimeters",
+      "type": "detectionResult",
+      "input": {
+        "text": "12.32\"",
+        "userSettings": {
+          "lengthUnit": "cm"
+        }
+      },
+      "expected": "31.29 centimeters",
+      "expectedType": "length"
+    },
+    {
+      "name": "Length: 12.32″ (double prime) converts to centimeters",
+      "type": "detectionResult",
+      "input": {
+        "text": "12.32″",
+        "userSettings": {
+          "lengthUnit": "cm"
+        }
+      },
+      "expected": "31.29 centimeters",
+      "expectedType": "length"
+    },
+    {
+      "name": "Alias: inch mark \" normalizes to in",
+      "type": "normalize",
+      "input": "\"",
+      "expected": "in"
+    },
+    {
+      "name": "Alias: double prime ″ normalizes to in",
+      "type": "normalize",
+      "input": "″",
+      "expected": "in"
+    },
+    {
       "name": "Length: 50 nm keeps its value instead of showing 0",
       "type": "detectionResult",
       "input": {

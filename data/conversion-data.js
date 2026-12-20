@@ -260,7 +260,7 @@ window.UnitConverterData.UNIT_SCALING_RULES = {
 // ============================================================================
 
 window.UnitConverterData.UNIT_PATTERNS = {
-  length: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*-?\s*(m|cm|mm|um|nm|km|in|inch|inches|ft|foot|feet|yd|yard|yards|mi|mile|miles|meter|meters|centimeter|centimeters|millimeter|millimeters|micrometer|micrometers|micron|microns|nanometer|nanometers|kilometer|kilometers)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
+  length: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*-?\s*(m|cm|mm|um|nm|km|in|inch|inches|ft|foot|feet|yd|yard|yards|mi|mile|miles|meter|meters|centimeter|centimeters|millimeter|millimeters|micrometer|micrometers|micron|microns|nanometer|nanometers|kilometer|kilometers|["″])(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
   weight: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*(kg|g|mg|lb(?![\s\.\-⋅\/]*(?:ft|foot|feet|in|inch|inches))|lbs|oz(?![\s\.\-⋅\/]*(?:in|inch|inches))|ounce|ounces|pound(?![\s\-]*(?:foot|feet|inch|inches))|pounds(?![\s\-]*(?:foot|feet|inch|inches))|kilogram|kilograms|gram|grams|milligram|milligrams|tonne|tonnes|t)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
   temperature: /(?:^|\s|^[\s]*|[\s]*$)(-?\d+(?:\.\d+)?)\s*°?\s*(c|f|k|celsius|fahrenheit|kelvin|degrees?\s*celsius|degrees?\s*fahrenheit)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
   volume: /(?:^|\s|^[\s]*|[\s]*$)(\d+(?:\.\d+)?)\s*(l|ml|gal|gallon|gallons|qt|quart|quarts|pt|pint|pints|cup|cups|fl\s*oz|fluid\s*ounce|fluid\s*ounces|tbsp|tablespoon|tablespoons|tsp|teaspoon|teaspoons|liter|liters|milliliter|milliliters)(?=\s*$|\s*[.,!?;:]|\s*\n|\s*\r)/gi,
@@ -284,7 +284,7 @@ window.UnitConverterData.UNIT_PATTERNS = {
 
 window.UnitConverterData.UNIT_ALIASES = {
   // Length aliases
-  'inch': 'in', 'inches': 'in',
+  'inch': 'in', 'inches': 'in', '"': 'in', '″': 'in',
   'foot': 'ft', 'feet': 'ft',
   'yard': 'yd', 'yards': 'yd',
   'mile': 'mi', 'miles': 'mi',
