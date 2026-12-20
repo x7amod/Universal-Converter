@@ -92,6 +92,8 @@ A Browser Extension that automatically detects and converts units in selected te
 npm test          # Run all automated tests
 npm run validate  # Validate extension structure  
 npm run build     # Build for distribution
+npm run convert "5 km" km mi  # Convert 5 km to miles
+# Usage: npm run convert "<value>" [expected unit] [output unit]
 ```
 
 ## Project Structure
