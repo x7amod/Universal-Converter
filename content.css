@@ -1,6 +1,6 @@
 /* Poppins is bundled locally (SIL OFL 1.1, see fonts/OFL.txt) */
 @font-face {
-  font-family: 'Poppins';
+  font-family: 'Universal Converter Poppins';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -9,7 +9,7 @@
 }
 
 @font-face {
-  font-family: 'Poppins';
+  font-family: 'Universal Converter Poppins';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -18,7 +18,7 @@
 }
 
 @font-face {
-  font-family: 'Poppins';
+  font-family: 'Universal Converter Poppins';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -27,7 +27,7 @@
 }
 
 @font-face {
-  font-family: 'Poppins';
+  font-family: 'Universal Converter Poppins';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -36,7 +36,7 @@
 }
 
 @font-face {
-  font-family: 'Poppins';
+  font-family: 'Universal Converter Poppins';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -45,7 +45,7 @@
 }
 
 @font-face {
-  font-family: 'Poppins';
+  font-family: 'Universal Converter Poppins';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -54,7 +54,7 @@
 }
 
 @font-face {
-  font-family: 'Poppins';
+  font-family: 'Universal Converter Poppins';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -63,7 +63,7 @@
 }
 
 @font-face {
-  font-family: 'Poppins';
+  font-family: 'Universal Converter Poppins';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -71,129 +71,174 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/*
+ * This file is injected into every page, so:
+ * - every selector is scoped under .unit-converter-popup, so generic names such as .arrow or .original never restyle the host page;
+ * - the reset below stops typical host rules (div { line-height }, * { letter-spacing }, text-transform, margins) from reaching the popup;
+ * - keyframes and the font family are prefixed so they cannot collide with the host page's own.
+ */
+.unit-converter-popup,
+.unit-converter-popup * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  float: none;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: inherit;
+  text-indent: 0;
+  text-transform: none;
+  text-decoration: none;
+  text-shadow: none;
+  white-space: normal;
+  vertical-align: baseline;
+}
+
 .unit-converter-popup {
   position: absolute;
   z-index: 2147483647;
-  background-color: #242424;
-  border-radius: 16px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 14px;
-  color: #ffffff;
+  display: block;
   min-width: 250px;
   max-width: 400px;
-  backdrop-filter: blur(10px);
+  background-color: #242424;
   border: 1px solid #333;
-  transform-origin: center;
-  animation: cardMorph 0.2s ease-in-out;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  font-family: 'Universal Converter Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  direction: ltr;
+  animation: ucPopupIn 0.2s ease-out;
 }
 
-@keyframes cardMorph {
+@keyframes ucPopupIn {
   from {
     opacity: 0;
     transform: translateY(14px) scale(0.98);
-    border-radius: 22px;
   }
   to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    border-radius: 16px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .unit-converter-popup {
-    animation: none;
     opacity: 1;
     transform: none;
   }
 }
 
-.unit-converter-content {
-  padding: 0;
-  overflow: visible;
+.unit-converter-popup .unit-converter-content,
+.unit-converter-popup .unit-converter-results {
+  display: block;
 }
 
-.unit-converter-results {
+/* 8px inset; chips use an 8px radius so their corners sit roughly concentric with the 16px card */
+.unit-converter-popup .unit-converter-results {
   padding: 8px;
-  overflow: visible;
 }
 
-.unit-converter-item {
+.unit-converter-popup .unit-converter-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid #333;
-  animation: fadeIn 0.3s ease-out;
+  gap: 8px;
 }
 
-.unit-converter-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+.unit-converter-popup .unit-converter-item + .unit-converter-item {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #333;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.original {
-  font-weight: 500;
+/* Both chips may shrink and wrap so a long amount stays inside the 400px card */
+.unit-converter-popup .original {
+  flex: 0 1 auto;
+  padding: 6px 10px;
+  background-color: #333;
+  border-radius: 8px;
   color: #ccc;
   font-size: 13px;
-  background-color: #333;
-  padding: 6px 10px;
-  border-radius: 6px;
-  min-width: fit-content;
+  font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
-.arrow {
+.unit-converter-popup .arrow {
+  flex: none;
+  display: flex;
   color: #dc2626;
-  font-weight: bold;
-  font-size: 14px;
-  flex-shrink: 0;
 }
 
-.converted {
-  font-weight: 600;
+.unit-converter-popup .converted {
+  flex: 1 1 auto;
+  padding: 6px 10px;
+  background-color: hsl(0, 72%, 47%); /* a shade darker than the #dc2626 accent so white text keeps AA contrast */
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   color: #fff;
   font-size: 13px;
-  background-color: hsl(0, 72%, 47%);
-  padding: 6px 10px;
-  border-radius: 6px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-  flex: 1;
+  font-weight: 600;
   text-align: center;
-  position: relative;
+  overflow-wrap: anywhere;
+}
+
+/* Inline SVG icons (glyphs like ➜ and ⚠ fall back to system or emoji fonts and render differently per OS) */
+.unit-converter-popup svg {
+  display: block;
   overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* Ensure popup appears above everything */
-.unit-converter-popup * {
-  box-sizing: border-box;
+.unit-converter-popup svg * {
+  fill: inherit;
+  stroke: inherit;
 }
 
-/* Fallback API Warning Indicator */
-.fallback-warning {
+.unit-converter-popup .arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Fallback API warning indicator */
+.unit-converter-popup .fallback-warning {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  vertical-align: middle;
   margin-left: 6px;
+  border-radius: 4px;
   cursor: help;
 }
 
-.warning-icon {
-  display: inline-block;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: bold;
-  animation: warningPulse 2s ease-in-out infinite;
+.unit-converter-popup .fallback-warning:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
-@keyframes warningPulse {
+.unit-converter-popup .warning-icon {
+  display: inline-flex;
+  color: #ffffff;
+  animation: ucWarningPulse 2s ease-in-out infinite;
+}
+
+.unit-converter-popup .warning-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.75;
+}
+
+@keyframes ucWarningPulse {
   0%, 100% {
     opacity: 1;
   }
@@ -202,44 +247,50 @@
   }
 }
 
-.warning-tooltip {
-  visibility: hidden;
-  opacity: 0;
+/* Anchored to the icon's right edge so it grows leftwards and stays inside the card */
+.unit-converter-popup .warning-tooltip {
   position: absolute;
-  bottom: 125%;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #1a1a1a;
-  color: #ffffff;
-  text-align: center;
+  bottom: calc(100% + 10px);
+  right: -10px;
+  z-index: 1;
+  width: max-content;
+  max-width: 220px;
   padding: 8px 12px;
+  background-color: #1a1a1a;
   border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  color: #ffffff;
   font-size: 12px;
   font-weight: 400;
-  white-space: nowrap;
-  z-index: 1;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
   pointer-events: none;
-  overflow: visible;
-  
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
-.warning-tooltip::after {
+.unit-converter-popup .warning-tooltip::after {
   content: '';
   position: absolute;
   top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 11px;
   border: 6px solid transparent;
+  border-top-color: #1a1a1a;
 }
 
-.fallback-warning:hover .warning-tooltip {
+.unit-converter-popup .fallback-warning:hover .warning-tooltip,
+.unit-converter-popup .fallback-warning:focus-visible .warning-tooltip {
   visibility: visible;
   opacity: 1;
 }
 
-/* Make sure the converted div can contain the positioned tooltip */
-.converted {
-  position: relative;
+@media (prefers-reduced-motion: reduce) {
+  .unit-converter-popup,
+  .unit-converter-popup .warning-icon {
+    animation: none;
+  }
+
+  .unit-converter-popup .warning-tooltip {
+    transition: none;
+  }
 }
