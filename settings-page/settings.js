@@ -145,16 +145,27 @@ document.addEventListener('DOMContentLoaded', async function() {
   });
   
   elements.time12Btn.addEventListener('click', () => {
-    elements.time12Btn.classList.add('active');
-    elements.time24Btn.classList.remove('active');
+    setTimeFormat(true);
     saveSettings();
   });
   
   elements.time24Btn.addEventListener('click', () => {
-    elements.time24Btn.classList.add('active');
-    elements.time12Btn.classList.remove('active');
+    setTimeFormat(false);
     saveSettings();
   });
+
+  // Toggle and preset buttons expose their selected state to assistive tech, not only via the .active class
+  function setActiveButton(buttons, activeButton) {
+    buttons.forEach(button => {
+      const isActive = button === activeButton;
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
+  function setTimeFormat(is12hr) {
+    setActiveButton([elements.time12Btn, elements.time24Btn], is12hr ? elements.time12Btn : elements.time24Btn);
+  }
   
   async function loadSettings() {
     try {
@@ -176,14 +187,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       elements.timezoneUnit.value = settings.timezoneUnit || 'auto';
       
       // Set time format buttons based on settings
-      const is12hr = typeof settings.is12hr === 'boolean' ? settings.is12hr : true;
-      if (is12hr) {
-        elements.time12Btn.classList.add('active');
-        elements.time24Btn.classList.remove('active');
-      } else {
-        elements.time24Btn.classList.add('active');
-        elements.time12Btn.classList.remove('active');
-      }
+      setTimeFormat(typeof settings.is12hr === 'boolean' ? settings.is12hr : true);
       
       elements.currencyUnit.value = settings.currencyUnit || 'USD';
       
@@ -249,6 +253,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       const item = document.createElement('li');
       const label = document.createElement('span');
       label.textContent = hostname;
+      label.title = hostname; // long hostnames are truncated with an ellipsis
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.hostname = hostname;
@@ -283,16 +288,12 @@ document.addEventListener('DOMContentLoaded', async function() {
   }
   
   function updateActivePreset(activePreset = null) {
-    // Remove active class from all buttons
-    [elements.metricBtn, elements.imperialBtn, elements.customBtn].forEach(btn => {
-      btn.classList.remove('active');
-    });
+    const presetButtons = [elements.metricBtn, elements.imperialBtn, elements.customBtn];
     
     if (activePreset) {
       // Set the specified preset as active
-      if (activePreset === 'metric') elements.metricBtn.classList.add('active');
-      else if (activePreset === 'imperial') elements.imperialBtn.classList.add('active');
-      else if (activePreset === 'custom') elements.customBtn.classList.add('active');
+      const presetButton = { metric: elements.metricBtn, imperial: elements.imperialBtn, custom: elements.customBtn }[activePreset];
+      setActiveButton(presetButtons, presetButton || null);
     } else {
       // Auto-detect based on current settings (excluding currency and timezone)
       const currentSettings = {
@@ -339,11 +340,11 @@ document.addEventListener('DOMContentLoaded', async function() {
       const isImperial = JSON.stringify(currentSettings) === JSON.stringify(imperialSettings);
       
       if (isMetric) {
-        elements.metricBtn.classList.add('active');
+        setActiveButton(presetButtons, elements.metricBtn);
       } else if (isImperial) {
-        elements.imperialBtn.classList.add('active');
+        setActiveButton(presetButtons, elements.imperialBtn);
       } else {
-        elements.customBtn.classList.add('active');
+        setActiveButton(presetButtons, elements.customBtn);
       }
     }
   }

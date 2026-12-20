@@ -3,20 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>Universal Converter Settings</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="stylesheet" href="settings.css">
 </head>
 <body>
-  <div class="container">
-    
+  <main class="container">
+
     <!-- Header Section -->
     <header class="header">
       <div class="header-content">
-        <span class="header-icon">
+        <span class="header-icon" aria-hidden="true">
           <span class="material-symbols-outlined">settings</span>
         </span>
         <div class="header-text">
@@ -26,19 +23,17 @@
       </div>
     </header>
 
-
     <!-- Preferences Section -->
-    <section class="card">
-      <h2 class="section-title">Preferences</h2>
-      <hr>
+    <section class="card" aria-labelledby="preferencesTitle">
+      <h2 class="section-title" id="preferencesTitle">Preferences</h2>
       <div class="preference-row">
         <div class="preference-label">
-          <span class="preference-icon">
+          <span class="preference-icon" aria-hidden="true">
             <span class="material-symbols-outlined">payments</span>
           </span>
-          <span>Currency</span>
-          <span class="help-icon" title="Choose the currency you want to convert to">
-            <span class="material-symbols-outlined">help</span>
+          <label for="currencyUnit">Currency</label>
+          <span class="help-icon" tabindex="0" role="img" aria-label="Choose the currency you want to convert to" data-tooltip="Choose the currency you want to convert to">
+            <span class="material-symbols-outlined" aria-hidden="true">help</span>
           </span>
         </div>
         <div class="currency-field">
@@ -54,12 +49,12 @@
 
       <div class="preference-row">
         <div class="preference-label">
-          <span class="preference-icon">
+          <span class="preference-icon" aria-hidden="true">
             <span class="material-symbols-outlined">public</span>
           </span>
-          <span>Timezone</span>
-          <span class="help-icon" title="Choose the timezone to convert clock times into, or keep it as Auto-Detect to use this device's timezone">
-            <span class="material-symbols-outlined">help</span>
+          <label for="timezoneUnit">Timezone</label>
+          <span class="help-icon" tabindex="0" role="img" aria-label="Choose the timezone to convert clock times into, or keep it as Auto-Detect to use this device's timezone" data-tooltip="Choose the timezone to convert clock times into, or keep it as Auto-Detect to use this device's timezone">
+            <span class="material-symbols-outlined" aria-hidden="true">help</span>
           </span>
         </div>
         <select id="timezoneUnit">
@@ -94,192 +89,193 @@
 
       <div class="preference-row">
         <div class="preference-label">
-          <span class="preference-icon">
+          <span class="preference-icon" aria-hidden="true">
             <span class="material-symbols-outlined">schedule</span>
           </span>
-          <span>Time Format</span>
-          <span class="help-icon" title="Choose whether converted times are shown in a 12 Hour (8:00 PM) or a 24 Hour (20:00) format">
-            <span class="material-symbols-outlined">help</span>
+          <span id="timeFormatLabel">Time Format</span>
+          <span class="help-icon" tabindex="0" role="img" aria-label="Choose whether converted times are shown in a 12 Hour (8:00 PM) or a 24 Hour (20:00) format" data-tooltip="Choose whether converted times are shown in a 12 Hour (8:00 PM) or a 24 Hour (20:00) format">
+            <span class="material-symbols-outlined" aria-hidden="true">help</span>
           </span>
         </div>
-        <div class="toggle-group">
-          <button type="button" class="toggle-btn active" id="time12Btn" data-format="12">12 Hours</button>
-          <button type="button" class="toggle-btn" id="time24Btn" data-format="24">24 Hours</button>
+        <div class="toggle-group" role="group" aria-labelledby="timeFormatLabel">
+          <button type="button" class="toggle-btn active" id="time12Btn" data-format="12" aria-pressed="true">12 Hours</button>
+          <button type="button" class="toggle-btn" id="time24Btn" data-format="24" aria-pressed="false">24 Hours</button>
         </div>
-      </div>
-
-      <div class="blocked-sites-group preference-row">
-        <h3 class="section-title" id="blockedSitesTitle">Blocked Websites</h3>
-        <p class="blocked-sites-description">Conversions are disabled on these domains and their subdomains.</p>
-        <form id="blockedSiteForm" class="blocked-site-form">
-          <label class="sr-only" for="blockedSiteInput">Website domain</label>
-          <input id="blockedSiteInput" type="text" placeholder="example.com" autocomplete="url">
-          <button type="submit" class="blocked-site-button">Add Domain</button>
-        </form>
-        <p id="blockedSitesStatus" class="blocked-sites-status" role="status" aria-live="polite"></p>
-        <ul id="blockedSitesList" class="blocked-sites-list" aria-label="Blocked websites"></ul>
       </div>
     </section>
 
     <!-- Unit Preferences Section -->
-    <section class="card">
-      <h2 class="section-title">
+    <section class="card unit-preferences-card" aria-labelledby="unitPreferencesTitle">
+      <h2 class="section-title" id="unitPreferencesTitle">
         Unit Preferences
-        <span class="help-icon" title="Select your preferred units for displaying conversion results">
-          <span class="material-symbols-outlined">help</span>
+        <span class="help-icon" tabindex="0" role="img" aria-label="Select your preferred units for displaying conversion results" data-tooltip="Select your preferred units for displaying conversion results">
+          <span class="material-symbols-outlined" aria-hidden="true">help</span>
         </span>
       </h2>
-      <hr>
-      <div class="preset-buttons">
-        <button class="preset-btn" id="metricBtn">Metric</button>
-        <button class="preset-btn" id="imperialBtn">Imperial</button>
-        <button class="preset-btn" id="customBtn">Custom</button>
+      <div class="preset-buttons" role="group" aria-label="Unit preset">
+        <button type="button" class="preset-btn" id="metricBtn" aria-pressed="false">Metric</button>
+        <button type="button" class="preset-btn" id="imperialBtn" aria-pressed="false">Imperial</button>
+        <button type="button" class="preset-btn" id="customBtn" aria-pressed="false">Custom</button>
       </div>
-      <hr>
       <div class="unit-preferences-grid">
-      <div class="preference-row">
-        <div class="preference-label">
-          <span class="preference-icon">
-            <span class="material-symbols-outlined">bolt</span>
-          </span>
-          <span>Acceleration</span>
+        <div class="preference-row">
+          <label class="preference-label" for="accelerationUnit">
+            <span class="preference-icon" aria-hidden="true">
+              <span class="material-symbols-outlined">bolt</span>
+            </span>
+            <span>Acceleration</span>
+          </label>
+          <select id="accelerationUnit">
+            <option value="ms2">Metric (m/s², km/h²...)</option>
+            <option value="fts2">Imperial (ft/s², mph²...)</option>
+            <option value="gforce">g (G-Force)</option>
+          </select>
         </div>
-        <select id="accelerationUnit">
-          <option value="ms2">Metric (m/s², km/h²...)</option>
-          <option value="fts2">Imperial (ft/s², mph²...)</option>
-          <option value="gforce">g (G-Force)</option>
-        </select>
-      </div>
 
-      <div class="preference-row">
-        <div class="preference-label">
-          <span class="preference-icon">
-            <span class="material-symbols-outlined">square_foot</span>
-          </span>
-          <span>Area</span>
+        <div class="preference-row">
+          <label class="preference-label" for="areaUnit">
+            <span class="preference-icon" aria-hidden="true">
+              <span class="material-symbols-outlined">square_foot</span>
+            </span>
+            <span>Area</span>
+          </label>
+          <select id="areaUnit">
+            <option value="m2">Metric (m², cm², km²)</option>
+            <option value="ft2">Imperial (ft², in², acre)</option>
+          </select>
         </div>
-        <select id="areaUnit">
-          <option value="m2">Metric (m², cm², km²)</option>
-          <option value="ft2">Imperial (ft², in², acre)</option>
-        </select>
-      </div>
 
-      <div class="preference-row">
-        <div class="preference-label">
-          <span class="preference-icon">
-            <span class="material-symbols-outlined">waves</span>
-          </span>
-          <span>Flow Rate</span>
+        <div class="preference-row">
+          <label class="preference-label" for="flowRateUnit">
+            <span class="preference-icon" aria-hidden="true">
+              <span class="material-symbols-outlined">waves</span>
+            </span>
+            <span>Flow Rate</span>
+          </label>
+          <select id="flowRateUnit">
+            <option value="lmin">Metric (L/min, m³/min...)</option>
+            <option value="galmin">Imperial (CFM, CFS, gal/min...)</option>
+          </select>
         </div>
-        <select id="flowRateUnit">
-          <option value="lmin">Metric (L/min, m³/min...)</option>
-          <option value="galmin">Imperial (CFM, CFS, gal/min...)</option>
-        </select>
-      </div>
 
-      <div class="preference-row">
-        <div class="preference-label">
-          <span class="preference-icon">
-            <span class="material-symbols-outlined">straighten</span>
-          </span>
-          <span>Length</span>
+        <div class="preference-row">
+          <label class="preference-label" for="lengthUnit">
+            <span class="preference-icon" aria-hidden="true">
+              <span class="material-symbols-outlined">straighten</span>
+            </span>
+            <span>Length</span>
+          </label>
+          <select id="lengthUnit">
+            <option value="m">Metric (m, km...)</option>
+            <option value="ft">Imperial (in, ft...)</option>
+          </select>
         </div>
-        <select id="lengthUnit">
-          <option value="m">Metric (m, km...)</option>
-          <option value="ft">Imperial (in, ft...)</option>
-        </select>
-      </div>
 
-      <div class="preference-row">
-        <div class="preference-label">
-          <span class="preference-icon">
-            <span class="material-symbols-outlined">compress</span>
-          </span>
-          <span>Pressure</span>
+        <div class="preference-row">
+          <label class="preference-label" for="pressureUnit">
+            <span class="preference-icon" aria-hidden="true">
+              <span class="material-symbols-outlined">compress</span>
+            </span>
+            <span>Pressure</span>
+          </label>
+          <select id="pressureUnit">
+            <option value="pa">Pa (Pascals)</option>
+            <option value="kpa">kPa (Kilopascals)</option>
+            <option value="bar">bar (Bar)</option>
+            <option value="psi">PSI (Pounds per Sq. Inch)</option>
+            <option value="atm">atm (Atmospheres)</option>
+            <option value="mmhg">mmHg (mm of Mercury)</option>
+            <option value="torr">torr</option>
+          </select>
         </div>
-        <select id="pressureUnit">
-          <option value="pa">Pa (Pascals)</option>
-          <option value="kpa">kPa (Kilopascals)</option>
-          <option value="bar">bar (Bar)</option>
-          <option value="psi">PSI (Pounds per Sq. Inch)</option>
-          <option value="atm">atm (Atmospheres)</option>
-          <option value="mmhg">mmHg (mm of Mercury)</option>
-          <option value="torr">torr</option>
-        </select>
-      </div>
 
-      <div class="preference-row">
-        <div class="preference-label">
-          <span class="preference-icon">
-            <span class="material-symbols-outlined">speed</span>
-          </span>
-          <span>Speed</span>
+        <div class="preference-row">
+          <label class="preference-label" for="speedUnit">
+            <span class="preference-icon" aria-hidden="true">
+              <span class="material-symbols-outlined">speed</span>
+            </span>
+            <span>Speed</span>
+          </label>
+          <select id="speedUnit">
+            <option value="kmh">Metric (km/h, m/s...)</option>
+            <option value="mph">Imperial (mph, ft/s...)</option>
+            <option value="kn">knots</option>
+            <option value="mach">Mach</option>
+          </select>
         </div>
-        <select id="speedUnit">
-          <option value="kmh">Metric (km/h, m/s...)</option>
-          <option value="mph">Imperial (mph, ft/s...)</option>
-          <option value="kn">knots</option>
-          <option value="mach">Mach</option>
-        </select>
-      </div>
 
-      <div class="preference-row">
-        <div class="preference-label">
-          <span class="preference-icon">
-            <span class="material-symbols-outlined">thermostat</span>
-          </span>
-          <span>Temperature</span>
+        <div class="preference-row">
+          <label class="preference-label" for="temperatureUnit">
+            <span class="preference-icon" aria-hidden="true">
+              <span class="material-symbols-outlined">thermostat</span>
+            </span>
+            <span>Temperature</span>
+          </label>
+          <select id="temperatureUnit">
+            <option value="c">Metric (°C)</option>
+            <option value="f">Imperial (°F)</option>
+            <option value="k">Kelvin (K)</option>
+          </select>
         </div>
-        <select id="temperatureUnit">
-          <option value="c">Metric (°C)</option>
-          <option value="f">Imperial (°F)</option>
-          <option value="k">Kelvin (K)</option>
-        </select>
-      </div>
 
-      <div class="preference-row">
-        <div class="preference-label">
-          <span class="preference-icon">
-            <span class="material-symbols-outlined">360</span>
-          </span>
-          <span>Torque</span>
+        <div class="preference-row">
+          <label class="preference-label" for="torqueUnit">
+            <span class="preference-icon" aria-hidden="true">
+              <span class="material-symbols-outlined">360</span>
+            </span>
+            <span>Torque</span>
+          </label>
+          <select id="torqueUnit">
+            <option value="Nm">Metric (N·m, kg·m...)</option>
+            <option value="lbft">Imperial (lb·ft, lb·in..)</option>
+          </select>
         </div>
-        <select id="torqueUnit">
-          <option value="Nm">Metric (N·m, kg·m...)</option>
-          <option value="lbft">Imperial (lb·ft, lb·in..)</option>
-        </select>
-      </div>
 
-      <div class="preference-row">
-        <div class="preference-label">
-          <span class="preference-icon">
-            <span class="material-symbols-outlined">water_drop</span>
-          </span>
-          <span>Volume</span>
+        <div class="preference-row">
+          <label class="preference-label" for="volumeUnit">
+            <span class="preference-icon" aria-hidden="true">
+              <span class="material-symbols-outlined">water_drop</span>
+            </span>
+            <span>Volume</span>
+          </label>
+          <select id="volumeUnit">
+            <option value="l">Metric (L, ml...)</option>
+            <option value="gal">Imperial (gal, qt, pt, cup...)</option>
+          </select>
         </div>
-        <select id="volumeUnit">
-          <option value="l">Metric (L, ml...)</option>
-          <option value="gal">Imperial (gal, qt, pt, cup...)</option>
-        </select>
-      </div>
 
-      <div class="preference-row">
-        <div class="preference-label">
-          <span class="preference-icon">
-            <span class="material-symbols-outlined">scale</span>
-          </span>
-          <span>Weight</span>
+        <div class="preference-row">
+          <label class="preference-label" for="weightUnit">
+            <span class="preference-icon" aria-hidden="true">
+              <span class="material-symbols-outlined">scale</span>
+            </span>
+            <span>Weight</span>
+          </label>
+          <select id="weightUnit">
+            <option value="kg">Metric (gram, kg, ton...)</option>
+            <option value="lb">Imperial (lb, oz...)</option>
+          </select>
         </div>
-        <select id="weightUnit">
-          <option value="kg">Metric (gram, kg, ton...)</option>
-          <option value="lb">Imperial (lb, oz...)</option>
-        </select>
-      </div>
       </div>
     </section>
 
-  </div>
-  
+    <!-- Blocked Websites Section -->
+    <section class="card" aria-labelledby="blockedSitesTitle">
+      <h2 class="section-title" id="blockedSitesTitle">Blocked Websites</h2>
+      <div class="blocked-sites-group preference-row">
+        <p class="blocked-sites-description" id="blockedSitesDescription">Conversions are disabled on these domains and their subdomains.</p>
+        <form id="blockedSiteForm" class="blocked-site-form">
+          <label class="sr-only" for="blockedSiteInput">Website domain</label>
+          <input id="blockedSiteInput" type="text" inputmode="url" placeholder="example.com" autocomplete="off" spellcheck="false" aria-describedby="blockedSitesDescription">
+          <button type="submit" class="blocked-site-button">Add Domain</button>
+        </form>
+        <p id="blockedSitesStatus" class="blocked-sites-status" role="status" aria-live="polite"></p>
+        <ul id="blockedSitesList" class="blocked-sites-list" aria-labelledby="blockedSitesTitle"></ul>
+      </div>
+    </section>
+
+  </main>
+
   <script src="../data/currency-mappings.js"></script>
   <script src="../utils/site-blocklist.js"></script>
   <script src="../utils/settings-manager.js"></script>

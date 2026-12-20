@@ -1,62 +1,160 @@
-/* CSS Variables */
+/* Fonts are bundled so extension pages work offline and make no third-party requests.
+   Poppins: SIL OFL 1.1 (fonts/OFL.txt). Material Symbols: Apache 2.0, subset to the icons used in settings.html;
+   adding an icon there means regenerating fonts/material-symbols-outlined-subset.woff2 with that icon name. */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/poppins-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/poppins-400-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/poppins-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/poppins-500-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/poppins-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/poppins-600-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 400;
+  /* block, not swap: a fallback font would paint the ligature names ("settings", "payments") as text */
+  font-display: block;
+  src: url('../fonts/material-symbols-outlined-subset.woff2') format('woff2');
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Design tokens. Spacing follows a 4px scale: 0.25 / 0.5 / 0.75 / 1 / 1.25 / 1.5rem */
 :root {
+  color-scheme: dark;
+
   --bg-page: #131313;
   --bg-card: #242424;
   --bg-button: #27272a;
   --bg-input: #333;
+  --bg-tooltip: #1a1a1a;
   --bg-scrollbar-track: #1a1a1a;
 
   --text-primary: #ffffff;
-  --text-secondary: #888;
+  --text-secondary: #a3a3a3; /* >= 4.5:1 on --bg-card, --bg-input and --bg-page */
   --text-tertiary: #ccc;
+  --text-error: #f87171;     /* >= 4.5:1 on --bg-card and --bg-page */
 
   --border-default: #333;
   --border-input: #444;
   --border-hover: #555;
+  --border-control: #707070; /* 3:1 against --bg-card, for control outlines that must stay visible */
 
   --color-accent: #dc2626;
   --color-accent-dark: #991b1b;
   --color-hover-text: #fff;
   --color-hover-border: #666;
-  
+
   --scrollbar-thumb: #444;
   --scrollbar-thumb-hover: #555;
+
+  --control-height: 2.5rem;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --transition-fast: 0.2s ease;
 }
 
 /* Reset and Base Styles */
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   background-color: var(--bg-page);
   min-height: 100vh;
   color: var(--text-primary);
-  line-height: 1.6;
-  padding: 0.33rem 1rem;
+  line-height: 1.5;
+  padding: 1.5rem 1rem;
   font-size: 16px;
 }
 
+button,
+input,
+select {
+  font: inherit;
+}
+
 .container {
-  max-width: 60%;
+  width: 100%;
+  max-width: 1040px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-hr {
-  border: none;
-  border-top: 1px solid var(--border-default);
-}
 /* Header */
 .header {
   background-color: var(--bg-card);
-  border-radius: 12px;
-  padding: 1.25rem 1rem;
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
   border: 1px solid var(--border-default);
 }
 
@@ -67,21 +165,20 @@ hr {
 }
 
 .header-icon {
-  font-size: 2.25rem;
-  color: var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--color-accent);
 }
 
 .header-icon .material-symbols-outlined {
   font-size: 2.25rem;
-  color: inherit;
 }
 
 .header-text h1 {
-  font-size: 1.7rem;
+  font-size: 1.5rem;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--text-primary);
   margin-bottom: 0.25rem;
 }
@@ -89,136 +186,83 @@ hr {
 .header-text p {
   font-size: 1rem;
   color: var(--text-secondary);
-  font-weight: 400;
 }
 
-/* Card Sections */
+/* Card Sections. The bottom padding is smaller because the last row brings its own 0.75rem. */
 .card {
-  background-color: #242424;
-  border-radius: 12px;
-  padding: 0.75rem;
-  padding-bottom: 0.25rem;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 1rem 1.25rem 0.25rem;
   border: 1px solid var(--border-default);
 }
 
 .section-title {
   font-size: 1.125rem;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--text-primary);
-  margin-bottom: 0.1rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-default);
 }
 
+/* Help icon with a tooltip that works on hover and keyboard focus */
 .help-icon {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: -0.25rem;
+  border-radius: 50%;
+  color: var(--text-secondary);
   cursor: help;
-  opacity: 0.6;
-  transition: opacity 0.2s ease;
-  position: relative;
-}
-
-.help-icon:hover {
-  opacity: 1;
+  transition: color var(--transition-fast);
 }
 
 .help-icon .material-symbols-outlined {
   font-size: 1.125rem;
 }
 
-.blocked-sites-group.preference-row {
-  display: block;
-}
-
-.blocked-sites-description,
-.blocked-sites-status {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  margin: 0.5rem 0;
-}
-
-.blocked-sites-status.error {
-  color: var(--color-accent);
-}
-
-.blocked-site-form {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.blocked-site-form {
-  flex: 1;
-}
-
-.blocked-site-form input {
-  min-width: 0;
-  flex: 1;
-  padding: 0.6rem 0.75rem;
-  background: var(--bg-input);
-  border: 1px solid var(--border-input);
-  border-radius: 8px;
+.help-icon:hover,
+.help-icon:focus-visible {
   color: var(--text-primary);
-  font: inherit;
 }
 
-.blocked-site-form input:focus-visible,
-.blocked-site-button:focus-visible,
-.blocked-sites-list button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.blocked-site-button,
-.blocked-sites-list button {
-  padding: 0.55rem 0.8rem;
-  background: var(--bg-button);
+.help-icon::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--bg-tooltip);
   border: 1px solid var(--border-input);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   color: var(--text-tertiary);
-  font: inherit;
-  cursor: pointer;
-  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
 }
 
-.blocked-site-button:hover,
-.blocked-sites-list button:hover {
-  border-color: var(--color-accent);
-}
-
-.blocked-sites-list {
-  list-style: none;
-  max-height: 15rem;
-  overflow-y: auto;
-}
-
-.blocked-sites-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  height: 3rem;
-  padding: 0.15rem 0;
-  border-top: 1px solid var(--border-default);
-  color: var(--text-tertiary);
-}
-
-.blocked-sites-list li > span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.blocked-sites-list button {
-  padding: 0.4rem 0.8rem;
-}
-
-.blocked-sites-list .empty-state {
-  color: var(--text-secondary);
+.help-icon:hover::after,
+.help-icon:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
 }
 
 .sr-only {
@@ -233,68 +277,12 @@ hr {
   border: 0;
 }
 
-/* Preset Buttons */
-.preset-buttons {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-}
-
-.preset-btn {
-  flex: 1;
-  padding: 0.75rem 1.5rem;
-  background-color: var(--bg-button);
-  border: 1px solid var(--border-input);
-  border-radius: 8px;
-  color: var(--text-tertiary);
-  font-family: 'Poppins', sans-serif;
-  font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.preset-btn:hover {
-  border-color: var(--color-hover-border);
-  color: var(--color-hover-text);
-}
-
-.preset-btn.active {
-  background-color: transparent;
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-/* Unit Preferences Grid */
-.unit-preferences-grid {
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  column-gap: 1.5rem;
-  grid-template-rows: repeat(5, auto);
-}
-
-.unit-preferences-grid::before {
-  content: '';
-  grid-column: 2;
-  grid-row: 1 / -1;
-  background-color: var(--border-default);
-}
-
-/* Place odd items in first column, even items in third column */
-.unit-preferences-grid .preference-row:nth-child(odd) {
-  grid-column: 1;
-}
-
-.unit-preferences-grid .preference-row:nth-child(even) {
-  grid-column: 3;
-}
-
-/* Preference Rows */
+/* Preference Rows. Labels share the control height so text centres on the control even when the control column grows. */
 .preference-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 1rem;
   padding: 0.75rem 0;
 }
 
@@ -302,22 +290,23 @@ hr {
   border-bottom: 1px solid var(--border-default);
 }
 
-/* Remove bottom border from last items in each column */
-.unit-preferences-grid .preference-row:nth-child(9),
-.unit-preferences-grid .preference-row:nth-child(10) {
-  border-bottom: none;
-}
-
 .preference-label {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
+  min-height: var(--control-height);
   color: var(--text-tertiary);
   font-size: 1rem;
-  font-weight: 400;
+}
+
+label.preference-label,
+.preference-label label {
+  cursor: pointer;
 }
 
 .preference-icon {
+  flex: none;
   width: 1.5rem;
   height: 1.5rem;
   display: flex;
@@ -328,21 +317,22 @@ hr {
 
 .preference-icon .material-symbols-outlined {
   font-size: 1.5rem;
-  color: inherit;
 }
 
 /* Select Dropdowns */
 select {
+  flex: none;
   width: 280px;
-  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  max-width: 100%;
+  height: var(--control-height);
+  padding: 0 2rem 0 0.75rem;
   background-color: var(--bg-input);
   border: 1px solid var(--border-input);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: var(--text-tertiary);
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.94rem;
+  font-size: 0.9375rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color var(--transition-fast);
 }
 
 select:hover {
@@ -350,39 +340,50 @@ select:hover {
 }
 
 select:focus {
-  outline: none !important;
-  border-color: var(--color-accent-dark);
+  outline: none;
+  border-color: var(--color-accent);
 }
 
 select option {
   background-color: var(--bg-input);
   color: var(--text-tertiary);
-  padding: 0.5rem;
 }
 
-/* First-run currency hint */
+select[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* First-run currency hint: in normal flow below the select so it never covers the next row */
 .currency-field {
-  position: relative;
+  flex: none;
   display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 280px;
+  max-width: 100%;
+}
+
+.currency-field select {
+  width: 100%;
 }
 
 .first-run-hint {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  z-index: 10;
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  width: 280px;
-  padding: 0.6rem 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
   background-color: var(--bg-input);
   border: 2px solid var(--color-accent);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: var(--text-tertiary);
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.first-run-hint > span {
+  padding-top: 0.125rem;
 }
 
 /* Rotating wave of light travelling around the border */
@@ -425,12 +426,20 @@ select option {
   display: none;
 }
 
+/* 24px minimum target (WCAG 2.5.8) */
 .first-run-hint button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: auto;
   background: none;
   border: none;
-  padding: 0;
-  color: var(--text-secondary);
-  font-size: 1rem;
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  font-size: 1.125rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -439,33 +448,29 @@ select option {
   color: var(--text-primary);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .first-run-hint::before {
-    display: none;
-  }
-}
-
 /* Toggle Group (Time Format) */
 .toggle-group {
+  flex: none;
   display: flex;
-  background-color: var(--bg-input);
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--border-input);
   width: 280px;
+  max-width: 100%;
+  height: var(--control-height);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  overflow: hidden;
 }
 
 .toggle-btn {
   flex: 1;
-  padding: 0.5rem 1rem;
+  padding: 0 1rem;
   background-color: transparent;
   border: none;
   color: var(--text-secondary);
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.94rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .toggle-btn:first-child {
@@ -473,12 +478,212 @@ select option {
 }
 
 .toggle-btn:hover {
-  color: var(--text-tertiary);
+  color: var(--text-primary);
 }
 
 .toggle-btn.active {
   background-color: var(--color-accent);
   color: var(--color-hover-text);
+}
+
+/* The focus ring would be clipped by the group's overflow, so draw it inside the button */
+.toggle-btn:focus-visible {
+  outline: 2px solid var(--color-hover-text);
+  outline-offset: -4px;
+}
+
+/* Preset Buttons */
+.preset-buttons {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.preset-btn {
+  flex: 1;
+  height: 2.75rem;
+  padding: 0 1rem;
+  background-color: var(--bg-button);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  color: var(--text-tertiary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.preset-btn:hover {
+  border-color: var(--color-hover-border);
+  color: var(--color-hover-text);
+}
+
+/* Same selected treatment as the time-format toggle; accent text on the dark card failed AA contrast */
+.preset-btn.active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-hover-text);
+}
+
+/* Unit Preferences Grid: one column, two side by side once the card is wide enough for label + select twice */
+.unit-preferences-card {
+  container-type: inline-size;
+}
+
+.unit-preferences-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 58rem) {
+  .unit-preferences-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+    /* Vertical divider between the columns, independent of the row count */
+    background: linear-gradient(var(--border-default), var(--border-default)) center / 1px 100% no-repeat;
+  }
+
+  /* With two columns the last row has two cells; drop the border under the left one too */
+  .unit-preferences-grid .preference-row:nth-last-child(2):nth-child(odd) {
+    border-bottom: none;
+  }
+}
+
+/* Blocked Websites */
+.blocked-sites-group.preference-row {
+  display: block;
+}
+
+.blocked-sites-description {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.blocked-site-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.blocked-site-form input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-height);
+  padding: 0 0.75rem;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.blocked-site-form input::placeholder {
+  color: var(--text-secondary);
+}
+
+.blocked-site-form input:hover {
+  border-color: var(--border-hover);
+}
+
+.blocked-site-form input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.blocked-site-button {
+  flex: none;
+  height: var(--control-height);
+  padding: 0 1rem;
+  background-color: var(--bg-button);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  color: var(--text-tertiary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.blocked-site-button:hover {
+  border-color: var(--color-hover-border);
+  color: var(--color-hover-text);
+}
+
+.blocked-sites-status {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.blocked-sites-status:empty {
+  display: none;
+}
+
+.blocked-sites-status.error {
+  color: var(--text-error);
+}
+
+.blocked-sites-list {
+  list-style: none;
+  margin-top: 0.75rem;
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+.blocked-sites-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.375rem 0;
+  border-top: 1px solid var(--border-default);
+  color: var(--text-tertiary);
+}
+
+.blocked-sites-list li > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Remove is destructive: quieter at rest, red on hover so it is not mistaken for Add */
+.blocked-sites-list button {
+  flex: none;
+  height: 2rem;
+  padding: 0 0.75rem;
+  background-color: transparent;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.blocked-sites-list button:hover {
+  border-color: var(--text-error);
+  color: var(--text-error);
+}
+
+.blocked-sites-list .empty-state {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+/* Focus visible for accessibility */
+.preset-btn:focus-visible,
+select:focus-visible,
+.help-icon:focus-visible,
+.first-run-hint button:focus-visible,
+.blocked-site-form input:focus-visible,
+.blocked-site-button:focus-visible,
+.blocked-sites-list button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* Scrollbar Styling */
@@ -507,105 +712,55 @@ html {
   }
 }
 
-/* Loading State */
-select[disabled] {
-  opacity: 0.5;
-  cursor: not-allowed;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
-/* Focus visible for accessibility */
-.preset-btn:focus-visible,
-select:focus-visible,
-.toggle-btn:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* Responsive */
-@media (max-width: 1512px) {
+/* Narrow windows: stack each label above a full-width control */
+@media (max-width: 560px) {
   body {
-    padding: 1rem;
+    padding: 1rem 0.75rem;
   }
 
-  /* Collapse grid to single column on mobile */
-  .unit-preferences-grid {
-    display: flex;
-    flex-direction: column;
+  .header,
+  .card {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
-  .unit-preferences-grid::before {
-    display: none;
-  }
-
-  /* Reset grid column placement - each row takes full width */
-  .unit-preferences-grid .preference-row {
-    width: 100%;
-  }
-
-  /* Restore borders for items 9 and 10 */
-  .unit-preferences-grid .preference-row:nth-child(9),
-  .unit-preferences-grid .preference-row:nth-child(10) {
-    border-bottom: 1px solid var(--border-default);
-  }
-
-  /* Keep label and select on same row for tablets */
-  .preference-row {
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  select {
-    width: 280px;
-  }
-
-  .toggle-group {
-    width: 280px;
-  }
-}
-
-@media (max-width: 818px) {
-  .container {
-    max-width: 100%;
-  }
-
-  /* Stack presets once the three buttons no longer fit in one row */
-  .preset-buttons {
-    flex-direction: column;
-  }
-
-  /* Stack label and select vertically on mobile */
   .preference-row {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 0.5rem;
   }
 
-  /* Full width inputs on mobile */
-  select {
-    width: 100%;
-    align-self: center;
+  .preference-label {
+    min-height: 0;
   }
 
-  .toggle-group {
-    width: 100%;
-    align-self: center;
-  }
-
+  select,
+  .toggle-group,
   .currency-field {
     width: 100%;
   }
 
-  .first-run-hint {
-    width: 100%;
-  }
-
-  .toggle-btn {
-    flex: 1;
-  }
-
   .blocked-site-form {
-    align-items: stretch;
+    flex-direction: column;
+  }
+
+  /* flex: 1 has a zero basis, which would collapse the input's height in a column */
+  .blocked-site-form input {
+    flex: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .preset-buttons {
     flex-direction: column;
   }
 }
