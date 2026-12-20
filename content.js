@@ -318,8 +318,9 @@ function showConversions(conversions, selectionRect, operationId) {
   const contentNode = popupManager.buildPopupNode(conversions);
 
   const margin = 10;
-  const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
-  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+  // clientWidth/Height exclude the page scrollbars; innerWidth/Height would let the popup slide under them
+  const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+  const viewportHeight = document.documentElement.clientHeight || window.innerHeight;
 
   // Use the popup's CSS min-width as a conservative width estimate for clamping
   const estimatedPopupWidth = 250; // px, matches popup CSS min-width
@@ -347,4 +348,44 @@ function showConversions(conversions, selectionRect, operationId) {
     top = selectionRect.bottom + window.scrollY + margin;
   }
   popupManager.showPopup(contentNode, left, top);
+
+  // The popup can be up to 400px wide (and taller when long values wrap), so redo the
+  // placement with its real size, and again whenever that size changes: the bundled font
+  // loads on first use, so the first measurement can be taken with a narrower fallback font.
+  const popup = popupManager.activePopup;
+  if (!popup) return;
+  const scrollX = window.scrollX;
+  const scrollY = window.scrollY;
+
+  const placeWithRealSize = () => {
+    if (popupManager.activePopup !== popup) return;
+    // Measure at left: 0 so the shrink-to-fit width is not squeezed by the current position.
+    // offsetWidth/Height ignore the entrance animation's transform.
+    popup.style.left = '0px';
+    const popupWidth = popup.offsetWidth || estimatedPopupWidth;
+    const popupHeight = popup.offsetHeight || estimatedPopupHeight;
+
+    const finalLeft = Math.max(
+      scrollX + margin,
+      Math.min(selectionCenterX + scrollX - (popupWidth / 2), scrollX + viewportWidth - popupWidth - margin)
+    );
+    const finalTop = spaceBelow < popupHeight + margin && spaceAbove > spaceBelow
+      ? selectionRect.top + scrollY - popupHeight - margin
+      : selectionRect.bottom + scrollY + margin;
+
+    popup.style.left = finalLeft + 'px';
+    popup.style.top = finalTop + 'px';
+  };
+
+  placeWithRealSize();
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(() => {
+      if (!popup.isConnected) {
+        observer.disconnect();
+        return;
+      }
+      placeWithRealSize();
+    });
+    observer.observe(popup);
+  }
 }
