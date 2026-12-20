@@ -22,10 +22,10 @@ window.UnitConverter.PopupManager = class {
   }
 
   // Inline SVG renders the same on every OS; text glyphs like ➜ and ⚠ fall back to system or emoji fonts
-  createIcon(pathData) {
+  createIcon(pathData, viewBox = '0 0 16 16') {
     const svgNamespace = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(svgNamespace, 'svg');
-    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('viewBox', viewBox);
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     pathData.forEach(d => {
@@ -70,7 +70,7 @@ window.UnitConverter.PopupManager = class {
       const arrow = document.createElement('div');
       arrow.className = 'arrow';
       arrow.setAttribute('aria-hidden', 'true');
-      arrow.appendChild(this.createIcon(['M2.5 8h11', 'M9 3.5 13.5 8 9 12.5']));
+      arrow.appendChild(this.createIcon(['M3.5 10h12', 'M10.75 4.75 16 10l-5.25 5.25'], '0 0 20 20'));
       item.appendChild(arrow);
 
       const converted = document.createElement('div');

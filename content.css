@@ -207,8 +207,9 @@
 }
 
 .unit-converter-popup .arrow svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
 }
 
 /* Fallback API warning indicator */
