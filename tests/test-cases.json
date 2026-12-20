@@ -1703,6 +1703,41 @@
       "expectedType": "length"
     },
     {
+      "name": "Length: compound 6'2 without inch mark converts to meters",
+      "type": "detectionResult",
+      "input": {
+        "text": "6'2",
+        "userSettings": {
+          "lengthUnit": "m"
+        }
+      },
+      "expected": "1.88 meters",
+      "expectedType": "length"
+    },
+    {
+      "name": "Length: compound 5'11 without inch mark converts to centimeters",
+      "type": "detectionResult",
+      "input": {
+        "text": "5'11",
+        "userSettings": {
+          "lengthUnit": "cm"
+        }
+      },
+      "expected": "180.34 centimeters",
+      "expectedType": "length"
+    },
+    {
+      "name": "Length: compound 6 ft 2 without inch unit is not converted",
+      "type": "noConversion",
+      "input": {
+        "text": "6 ft 2",
+        "userSettings": {
+          "lengthUnit": "m"
+        }
+      },
+      "expected": true
+    },
+    {
       "name": "Length: compound 6 ft 2 in converts to meters",
       "type": "detectionResult",
       "input": {

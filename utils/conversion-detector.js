@@ -253,8 +253,10 @@ window.UnitConverter.ConversionDetector = class {
     const match = text.match(pattern);
     if (!match || match.length < 3) return null;
 
-    const [, feetText, inchesText] = match;
-    if (!feetText || !inchesText) return null;
+    const [, feetText, feetUnit, inchesText, inchesUnit] = match;
+    if (!feetText || !feetUnit || !inchesText) return null;
+    // The inch mark can be omitted only after a foot mark (6'2 = 6 ft 2 in); word units still need in/inches
+    if (!inchesUnit && !['\'', '′', '’'].includes(feetUnit)) return null;
 
     const feet = Number.parseFloat(feetText);
     const inches = Number.parseFloat(inchesText);
