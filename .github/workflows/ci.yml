@@ -1,9 +1,9 @@
 name: Unit Tests
 
-# Only run CI when code files change, ignore documentation and assets
+# Only run CI when code files change, ignore docs and assets
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main ]
     paths:
       - '**.js'
       - '**.json'
