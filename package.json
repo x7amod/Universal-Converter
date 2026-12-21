@@ -38,7 +38,7 @@
   "homepage": "https://github.com/TheBeastBHR/Unit-Converter#readme",
   "devDependencies": {
     "archiver": "^8.0.0",
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.3.0"
   },
   "overrides": {
     "readdir-glob": {
